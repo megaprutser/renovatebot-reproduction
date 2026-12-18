@@ -14,6 +14,13 @@ module.exports = {
   labels: ['renovate::{{updateType}}', '{{categories}}'],
   packageRules: [
     {
+      matchDatasources: ['npm'],
+      // Because config:best-practices includes security:minimumReleaseAgeNpm which sets
+      // npm minimumReleaseAge to 3 days
+      minimumReleaseAge: '7 days',
+      registryUrls: [process.env.NPM_REPO_URL],
+    },
+    {
       groupName: 'all non-major docker dependencies',
       groupSlug: 'all-minor-docker-patch',
       matchCategories: ['docker'],
@@ -55,5 +62,5 @@ module.exports = {
   onboardingBranch: 'feature/renovate-onboarding',
   repositoryCache: 'enabled',
   autodiscover: true,
-  autodiscoverFilter: ['macmenco/renovatebot-reproduction'],
+  autodiscoverFilter: ['megaprutser/renovatebot-reproduction'],
 };
