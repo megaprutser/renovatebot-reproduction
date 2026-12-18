@@ -18,7 +18,6 @@ module.exports = {
       // Because config:best-practices includes security:minimumReleaseAgeNpm which sets
       // npm minimumReleaseAge to 3 days
       minimumReleaseAge: '7 days',
-      registryUrls: [process.env.NPM_REPO_URL],
     },
     {
       groupName: 'all non-major docker dependencies',
